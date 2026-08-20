@@ -3,734 +3,395 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Flecookies – Cute. Crunchy. Casera.</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;0,9..40,700;1,9..40,400&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<title>Flecookies — Cute. Crunchy. Casera.</title>
+<meta name="description" content="Cookies artesanales hechas en casa en Berazategui, Buenos Aires. Pedí tu Fleco Box por WhatsApp.">
+<meta name="theme-color" content="#EFEBE0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Poppins:ital,wght@0,600;0,700;1,700;1,800&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 
+/* ─────────────────────────────────────────────
+   TOKENS — muestreados del kit original de marca
+   (flyers 2025, stickers, feed). Regla del sistema:
+   texto NEGRO sobre color. Blanco sobre cualquier
+   color de la paleta falla WCAG AA.
+   ───────────────────────────────────────────── */
 :root{
-  --pink:#F9A8C0;
-  --pink-light:#FDE8F0;
-  --pink-bright:#E8527A;
-  --pink-hot:#F472B6;
-  --purple:#C4B5FD;
-  --purple-light:#EDE9FE;
-  --purple-deep:#7C3AED;
-  --purple-mid:#A78BFA;
-  --cream:#FFFAF6;
-  --cream-dark:#FFF0E8;
-  --dark:#1a0a12;
-  --text:#2d1019;
-  --text-muted:#8a4a5e;
-  --white:#ffffff;
+  --bone:#EFEBE0;        /* fondo                     */
+  --bone-lo:#E4DFD1;     /* superficie hundida        */
+  --paper:#FAF8F2;       /* cards                     */
+  --ink:#1A1A1A;         /* texto y trazo · 14.6:1    */
+  --mut:#6B6560;         /* texto secundario · 4.8:1  */
+  --pink:#FF90C2;        /* relleno de acción · 8.3:1 */
+  --rose:#DD72A8;        /* presionado · 5.8:1        */
+  --lav:#C090E4;         /* Especiales · 6.9:1        */
+  --tan:#DBBA85;         /* masa                      */
+  --hot:#C02E78;         /* único color de texto      */
+  --wa:#25D366;          /* salida a WhatsApp · 8.8:1 */
+  --stroke:2px solid var(--ink);
 }
 
 html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--bone);color:var(--ink);overflow-x:hidden;line-height:1.5}
+img{max-width:100%;display:block}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
 
-body{
-  font-family:'DM Sans',sans-serif;
-  background:var(--cream);
-  color:var(--text);
-  overflow-x:hidden;
-}
+.display{font-family:'Poppins',sans-serif;font-style:italic;font-weight:800;letter-spacing:-.02em;line-height:1.02}
+h2.sec-title{font-family:'Poppins',sans-serif;font-style:italic;font-weight:800;font-size:clamp(2rem,4.5vw,3.1rem);line-height:1.02;letter-spacing:-.02em}
 
-nav,section,footer,.marquee-strip{position:relative;z-index:1}
+/* ── skip link ── */
+.skip{position:absolute;left:-9999px;top:0;background:var(--ink);color:var(--bone);padding:12px 20px;z-index:300;border-radius:0 0 8px 0}
+.skip:focus{left:0}
+
+/* ── foco visible en todo el sitio ── */
+a:focus-visible,button:focus-visible{outline:3px solid var(--hot);outline-offset:3px;border-radius:4px}
 
 /* ── NAV ── */
-nav{
-  position:fixed;top:0;left:0;right:0;z-index:100;
-  background:rgba(255,250,246,0.92);
-  backdrop-filter:blur(12px);
-  -webkit-backdrop-filter:blur(12px);
-  border-bottom:2px dashed var(--pink);
-  padding:0.9rem 2.5rem;
-  display:flex;align-items:center;justify-content:space-between;
-}
-.nav-logo{
-  font-family:'Caveat',cursive;
-  font-size:2rem;font-weight:700;
-  color:var(--text);letter-spacing:-0.5px;
-}
-.nav-links{display:flex;gap:2.5rem;list-style:none}
-.nav-links a{
-  text-decoration:none;color:var(--text-muted);
-  font-weight:600;font-size:0.92rem;
-  transition:color 0.2s;letter-spacing:0.02em;
-}
-.nav-links a:hover{color:var(--pink-bright)}
-.btn{
-  display:inline-flex;align-items:center;gap:0.45rem;
-  padding:0.75rem 1.6rem;border-radius:50px;
-  font-size:0.95rem;font-weight:700;
-  text-decoration:none;border:none;cursor:pointer;
-  transition:transform 0.2s,box-shadow 0.2s;
-  font-family:'DM Sans',sans-serif;
-}
-.btn:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,0,0,0.15)}
-.btn:active{transform:translateY(0)}
-.btn-wa{background:#25D366;color:#fff}
-.btn-ig{background:linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);color:#fff}
-.btn-pink{background:var(--pink-bright);color:#fff}
-.btn-outline{background:transparent;color:var(--pink-bright);border:2.5px solid var(--pink-bright)}
+nav{position:sticky;top:0;z-index:100;background:var(--bone);border-bottom:var(--stroke);
+    padding:.7rem 0;}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.nav-logo{display:inline-flex;align-items:center;min-height:44px}
+.nav-logo img{height:34px;width:auto}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{text-decoration:none;color:var(--ink);font-weight:700;font-size:.95rem;
+  display:inline-flex;align-items:center;min-height:44px;padding:0 .25rem}
+.nav-links a:hover{color:var(--hot)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;
+     min-height:48px;padding:.8rem 1.5rem;border-radius:999px;
+     font-family:'Poppins',sans-serif;font-size:1rem;font-weight:700;
+     text-decoration:none;border:var(--stroke);cursor:pointer;color:var(--ink);
+     transition:transform .15s ease}
+.btn:active{transform:translateY(2px)}
+.btn-wa{background:var(--wa)}
+.btn-pink{background:var(--pink)}
+.btn-pink:hover{background:var(--rose)}
+.btn-lav{background:var(--lav)}
+.btn-outline{background:transparent}
+.btn-sm{min-height:44px;padding:.6rem 1.15rem;font-size:.92rem}
 
 /* ── HERO ── */
-.hero{
-  min-height:100vh;
-  padding:8rem 5vw 5rem;
-  display:grid;grid-template-columns:1fr 1fr;
-  align-items:center;gap:4rem;
-  max-width:1180px;margin:0 auto;
-}
-.hero-eyebrow{
-  display:inline-flex;align-items:center;gap:0.5rem;
-  background:var(--pink-light);
-  color:var(--pink-bright);
-  font-size:0.82rem;font-weight:700;
-  padding:0.4rem 1rem;border-radius:50px;
-  letter-spacing:0.08em;text-transform:uppercase;
-  margin-bottom:1.2rem;
-}
-.hero-text h1{
-  font-family:'Caveat',cursive;
-  font-size:clamp(3.5rem,7vw,6rem);
-  line-height:0.95;
-  color:var(--text);
-  margin-bottom:1rem;
-}
-.hero-text h1 .highlight{color:var(--pink-bright)}
-.hero-tagline{
-  font-size:1.1rem;font-weight:600;
-  color:var(--text-muted);
-  margin-bottom:0.75rem;
-  letter-spacing:0.03em;
-}
-.hero-tagline .crunchy{color:var(--purple-deep)}
-.hero-desc{
-  font-size:1rem;color:var(--text-muted);
-  line-height:1.75;margin-bottom:2.25rem;
-  max-width:420px;
-}
-.hero-cta{display:flex;flex-wrap:wrap;gap:0.85rem}
-.hero-img-wrap{
-  position:relative;display:flex;
-  justify-content:center;align-items:center;
-}
-.hero-img-wrap::before{
-  content:'';position:absolute;
-  width:85%;height:85%;
-  background:var(--pink-light);
-  border-radius:40% 60% 55% 45%/45% 55% 45% 55%;
-  animation:morphBlob 8s ease-in-out infinite;
-  z-index:0;
-}
-@keyframes morphBlob{
-  0%,100%{border-radius:40% 60% 55% 45%/45% 55% 45% 55%}
-  33%{border-radius:55% 45% 40% 60%/55% 40% 60% 45%}
-  66%{border-radius:45% 55% 60% 40%/40% 60% 45% 55%}
-}
-.hero-img-wrap img{
-  position:relative;z-index:1;
-  width:90%;max-width:420px;
-  border-radius:2rem;
-  animation:float 4s ease-in-out infinite;
-}
-@keyframes float{
-  0%,100%{transform:translateY(0) rotate(-1deg)}
-  50%{transform:translateY(-16px) rotate(1deg)}
-}
+.hero{padding:4.5rem 0 4rem}
+.hero-in{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:3.5rem}
+.eyebrow{display:inline-flex;align-items:center;gap:.45rem;background:var(--lav);border:var(--stroke);
+  color:var(--ink);font-size:.78rem;font-weight:700;padding:.4rem 1rem;border-radius:999px;
+  letter-spacing:.06em;text-transform:uppercase;margin-bottom:1.4rem}
+.hero h1{font-size:clamp(2.8rem,6.4vw,4.6rem);margin-bottom:1.1rem}
+.hero h1 .pk{color:var(--hot)}
+.hero-tag{font-family:'Poppins',sans-serif;font-style:italic;font-weight:700;font-size:1.35rem;margin-bottom:1rem}
+.hero-desc{font-size:1.05rem;color:var(--mut);max-width:430px;margin-bottom:2rem}
+.hero-cta{display:flex;flex-wrap:wrap;gap:.8rem}
+.hero-art{position:relative;display:flex;justify-content:center}
+.hero-art .disc{width:min(420px,100%);aspect-ratio:1;border-radius:50%;background:var(--pink);border:var(--stroke);
+  display:flex;align-items:center;justify-content:center;overflow:hidden}
+.hero-art .disc img{width:78%}
+.seal{position:absolute;right:2%;bottom:4%;width:118px;height:118px;border-radius:50%;
+  background:var(--ink);color:var(--bone);display:flex;flex-direction:column;align-items:center;justify-content:center;
+  font-family:'Poppins',sans-serif;font-style:italic;font-weight:700;font-size:.82rem;line-height:1.35;text-align:center}
 
-/* ── SECTION SHARED ── */
-.sec-label{
-  display:inline-flex;align-items:center;gap:0.4rem;
-  background:var(--pink-light);color:var(--pink-bright);
-  font-size:0.78rem;font-weight:700;
-  padding:0.35rem 1rem;border-radius:50px;
-  letter-spacing:0.1em;text-transform:uppercase;
-  margin-bottom:0.75rem;
-}
-.sec-title{
-  font-family:'Caveat',cursive;
-  font-size:clamp(2.2rem,4.5vw,3.4rem);
-  line-height:1;margin-bottom:0.5rem;
-}
-.sec-sub{
-  color:var(--text-muted);font-size:1rem;
-  max-width:480px;line-height:1.6;
-}
-
-/* ── MARQUEE STRIP ── */
-.marquee-strip{
-  background:var(--pink-bright);
-  padding:0.9rem 0;overflow:hidden;
-  white-space:nowrap;
-}
-.marquee-track{
-  display:inline-flex;gap:3rem;
-  animation:marquee 20s linear infinite;
-}
-.marquee-track span{
-  font-size:0.85rem;font-weight:700;
-  color:white;letter-spacing:0.08em;
-  text-transform:uppercase;
-}
-.marquee-track .dot{color:rgba(255,255,255,0.5)}
-@keyframes marquee{
-  from{transform:translateX(0)}
-  to{transform:translateX(-50%)}
-}
+/* ── MARQUEE ── */
+.marquee{background:var(--pink);border-top:var(--stroke);border-bottom:var(--stroke);
+  padding:.75rem 0;overflow:hidden;white-space:nowrap}
+.marquee-track{display:inline-flex;gap:2.5rem;animation:marquee 24s linear infinite;will-change:transform}
+.marquee-track span{font-family:'Poppins',sans-serif;font-style:italic;font-weight:700;font-size:.95rem;color:var(--ink)}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.marquee-track{animation:none}}
 
 /* ── MENU ── */
-#menu{
-  padding:7rem 5vw;
-  max-width:1180px;margin:0 auto;
-}
-.menu-header{text-align:center;margin-bottom:4.5rem}
-.menu-header .sec-sub{margin:0 auto}
-.cat-row{
-  display:flex;align-items:center;gap:1rem;
-  margin-bottom:2rem;
-}
-.cat-pill{
-  display:inline-flex;align-items:center;gap:0.6rem;
-  padding:0.55rem 1.4rem;border-radius:50px;
-  font-weight:700;font-size:0.95rem;
-}
-.cat-pill.clasica{background:var(--pink);color:var(--text)}
-.cat-pill.especial{background:var(--purple);color:var(--text)}
-.cat-line{flex:1;height:1.5px;background:var(--cream-dark)}
+#menu{padding:5.5rem 0}
+.sec-head{margin-bottom:2.75rem;max-width:620px}
+.sec-label{display:inline-flex;background:var(--lav);border:var(--stroke);font-size:.75rem;font-weight:700;
+  padding:.3rem .9rem;border-radius:999px;letter-spacing:.09em;text-transform:uppercase;margin-bottom:.85rem}
+.sec-sub{color:var(--mut);font-size:1rem;margin-top:.7rem}
+.cat-row{display:flex;align-items:center;gap:1rem;margin:2.5rem 0 1.4rem}
+.cat-pill{display:inline-flex;align-items:center;gap:.5rem;padding:.5rem 1.2rem;border-radius:999px;
+  border:var(--stroke);font-family:'Poppins',sans-serif;font-weight:700;font-size:.98rem}
+.cat-pill.clasica{background:var(--pink)}
+.cat-pill.especial{background:var(--lav)}
+.cat-line{flex:1;height:2px;background:var(--ink)}
 
-.menu-grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(290px,1fr));
-  gap:1.5rem;margin-bottom:5rem;
-}
-.cookie-card{
-  background:var(--white);
-  border-radius:1.75rem;
-  padding:2rem;
-  border:2px solid var(--cream-dark);
-  transition:border-color 0.25s,transform 0.25s,box-shadow 0.25s;
-  position:relative;overflow:hidden;
-  cursor:default;
-}
-.cookie-card::after{
-  content:'';position:absolute;
-  top:-40px;right:-40px;
-  width:120px;height:120px;border-radius:50%;
-  opacity:0.08;transition:opacity 0.3s;
-}
-.cookie-card.clasica::after{background:var(--pink-bright)}
-.cookie-card.especial::after{background:var(--purple-deep)}
-.cookie-card:hover{transform:translateY(-6px);box-shadow:0 16px 40px rgba(0,0,0,0.09)}
-.cookie-card.clasica:hover{border-color:var(--pink)}
-.cookie-card.especial:hover{border-color:var(--purple-mid)}
-.cookie-card.especial::before{
-  content:'★ Especial';position:absolute;
-  top:1.25rem;right:1.25rem;
-  background:var(--purple-light);color:var(--purple-deep);
-  font-size:0.68rem;font-weight:700;
-  padding:0.2rem 0.6rem;border-radius:50px;
-  letter-spacing:0.06em;
-}
-.cookie-icon{font-size:2.5rem;margin-bottom:1rem;display:block}
-.cookie-name{font-size:1.2rem;font-weight:700;margin-bottom:0.4rem}
-.cookie-desc{font-size:0.9rem;color:var(--text-muted);line-height:1.6;margin-bottom:1.25rem}
-.cookie-price{
-  font-family:'Caveat',cursive;
-  font-size:2rem;font-weight:700;
-  color:var(--pink-bright);
-}
-.menu-cta{text-align:center;margin-top:1rem}
+.menu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.25rem}
+.cookie-card{background:var(--paper);border:var(--stroke);border-radius:26px;padding:1.4rem;
+  display:flex;flex-direction:column;gap:.7rem;position:relative}
+.cookie-thumb{width:110px;height:110px;border-radius:50%;border:var(--stroke);background:var(--pink);
+  display:flex;align-items:center;justify-content:center;overflow:hidden;margin-bottom:.3rem}
+.cookie-card.especial .cookie-thumb{background:var(--lav)}
+.cookie-thumb img{width:80%}
+.cookie-name{font-family:'Poppins',sans-serif;font-weight:700;font-size:1.22rem}
+.cookie-desc{font-size:.92rem;color:var(--mut);flex:1}
+.cookie-foot{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-top:.3rem}
+.cookie-price{font-family:'Poppins',sans-serif;font-style:italic;font-weight:800;font-size:1.55rem}
+.esp-tag{position:absolute;top:-.8rem;right:1.2rem;background:var(--lav);border:var(--stroke);
+  font-size:.72rem;font-weight:700;padding:.15rem .7rem;border-radius:999px}
 
-/* ── GALLERY ── */
-#galeria{
-  padding:7rem 5vw;
-  background:var(--cream-dark);
-}
-.gallery-inner{max-width:1180px;margin:0 auto}
-.gallery-header{
-  display:flex;align-items:flex-end;
-  justify-content:space-between;
-  margin-bottom:3rem;flex-wrap:wrap;gap:1rem;
-}
-.gallery-grid{
-  display:grid;
-  grid-template-columns:repeat(12,1fr);
-  grid-auto-rows:200px;
-  gap:1rem;
-}
-.g-item{
-  border-radius:1.5rem;
-  overflow:hidden;
-  position:relative;
-  background:var(--pink-light);
-  cursor:pointer;
-}
-.g-item:nth-child(1){grid-column:span 5;grid-row:span 2}
-.g-item:nth-child(2){grid-column:span 4;grid-row:span 1}
-.g-item:nth-child(3){grid-column:span 3;grid-row:span 1}
-.g-item:nth-child(4){grid-column:span 4;grid-row:span 1}
-.g-item:nth-child(5){grid-column:span 3;grid-row:span 1}
-.g-item:nth-child(6){grid-column:span 7;grid-row:span 2}
-.g-item img{
-  width:100%;height:100%;
-  object-fit:cover;
-  transition:transform 0.5s cubic-bezier(0.25,0.46,0.45,0.94);
-}
-.g-item:hover img{transform:scale(1.07)}
-.g-overlay{
-  position:absolute;inset:0;
-  background:linear-gradient(to top,rgba(29,10,18,0.65) 0%,transparent 55%);
-  opacity:0;transition:opacity 0.35s;
-  display:flex;align-items:flex-end;padding:1.25rem;
-}
-.g-item:hover .g-overlay{opacity:1}
-.g-label{
-  color:white;font-weight:700;font-size:0.95rem;
-  transform:translateY(6px);
-  transition:transform 0.35s;
-}
-.g-item:hover .g-label{transform:translateY(0)}
+/* ── FLECO BOX ── */
+#box{padding:5rem 0;background:var(--lav);border-top:var(--stroke);border-bottom:var(--stroke)}
+.box-in{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.box-in h2{margin-bottom:1rem}
+.box-in p{font-size:1.05rem;margin-bottom:1.6rem;max-width:460px}
+.box-opts{display:flex;gap:1rem;flex-wrap:wrap}
+.box-opt{background:var(--paper);border:var(--stroke);border-radius:22px;padding:1.1rem 1.4rem;min-width:150px;position:relative}
+.box-opt .q{font-weight:700;font-size:1rem;margin-bottom:.2rem}
+.box-opt .v{font-family:'Poppins',sans-serif;font-style:italic;font-weight:800;font-size:1.5rem}
+.box-opt .off{position:absolute;top:-.75rem;right:.9rem;background:var(--pink);border:var(--stroke);
+  font-size:.72rem;font-weight:700;padding:.1rem .6rem;border-radius:999px}
+.box-art{display:flex;gap:-1rem;justify-content:center;align-items:center}
+.box-art img{width:34%;margin-left:-6%}
+.box-art img:first-child{margin-left:0}
 
-/* placeholder when no real photo */
-.g-placeholder{
-  width:100%;height:100%;
-  display:flex;flex-direction:column;
-  align-items:center;justify-content:center;
-  gap:0.5rem;
-  background:var(--pink-light);
-  color:var(--pink-bright);
-}
-.g-placeholder .ph-icon{font-size:2.5rem}
-.g-placeholder .ph-text{font-size:0.8rem;font-weight:600;color:var(--text-muted)}
+/* ── GALERÍA ── */
+#galeria{padding:5.5rem 0;background:var(--bone-lo);border-bottom:var(--stroke)}
+.gal-head{display:flex;align-items:flex-end;justify-content:space-between;gap:1.5rem;flex-wrap:wrap;margin-bottom:2.25rem}
+.gal-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1rem}
+.g-item{border:var(--stroke);border-radius:22px;overflow:hidden;background:var(--pink);aspect-ratio:1;
+  display:flex;align-items:center;justify-content:center}
+.g-item img{width:100%;height:100%;object-fit:cover}
 
-.gallery-ig-cta{
-  text-align:center;margin-top:2.5rem;
-}
-.gallery-ig-cta p{
-  color:var(--text-muted);font-size:0.95rem;
-  margin-bottom:1rem;
-}
-
-/* ── BRAND / ABOUT ── */
-#nosotras{
-  padding:7rem 5vw;
-  max-width:1180px;margin:0 auto;
-  display:grid;grid-template-columns:1fr 1fr;
-  align-items:center;gap:5rem;
-}
-.brand-imgs{
-  display:grid;grid-template-columns:1fr 1fr;
-  gap:1rem;
-}
-.brand-imgs img:first-child{
-  border-radius:2rem 2rem 0.5rem 2rem;
-  width:100%;aspect-ratio:3/4;object-fit:cover;
-  margin-top:2rem;
-}
-.brand-imgs img:last-child{
-  border-radius:2rem 0.5rem 2rem 2rem;
-  width:100%;aspect-ratio:3/4;object-fit:cover;
-}
-.brand-text .sec-label{background:var(--purple-light);color:var(--purple-deep)}
-.brand-text h2{margin-bottom:1.25rem}
-.brand-text p{font-size:1rem;color:var(--text-muted);line-height:1.8;margin-bottom:1rem}
-.brand-tags{display:flex;flex-wrap:wrap;gap:0.6rem;margin-top:1.5rem}
-.tag{
-  background:var(--white);
-  border:2px solid var(--purple);
-  color:var(--purple-deep);
-  padding:0.4rem 1rem;border-radius:50px;
-  font-size:0.88rem;font-weight:600;
-}
+/* ── NOSOTRAS ── */
+#nosotras{padding:5.5rem 0}
+.about-in{display:grid;grid-template-columns:.9fr 1.1fr;gap:3.5rem;align-items:center}
+.about-art{border:var(--stroke);border-radius:28px;background:var(--pink);padding:2rem;display:flex;justify-content:center}
+.about-art img{width:72%}
+.about h2{margin-bottom:1.1rem}
+.about p{color:var(--mut);font-size:1.02rem;margin-bottom:1rem;max-width:520px}
+.tags{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.5rem}
+.tag{background:var(--paper);border:var(--stroke);padding:.4rem 1rem;border-radius:999px;font-size:.9rem;font-weight:600}
 
 /* ── CTA FINAL ── */
-.cta-final{
-  background:var(--text);
-  padding:7rem 5vw;
-  text-align:center;position:relative;overflow:hidden;
-}
-.cta-final::before{
-  content:'🍪';
-  position:absolute;font-size:18rem;
-  opacity:0.04;top:-3rem;left:-3rem;
-  animation:spinSlow 30s linear infinite;
-}
-.cta-final::after{
-  content:'🍪';
-  position:absolute;font-size:14rem;
-  opacity:0.04;bottom:-2rem;right:-2rem;
-  animation:spinSlow 25s linear infinite reverse;
-}
-@keyframes spinSlow{to{transform:rotate(360deg)}}
-.cta-inner{position:relative;z-index:1}
-.cta-final h2{
-  font-family:'Caveat',cursive;
-  font-size:clamp(2.8rem,5vw,4.5rem);
-  color:white;margin-bottom:0.75rem;
-}
-.cta-final p{
-  color:rgba(255,255,255,0.6);
-  font-size:1.05rem;margin-bottom:2.5rem;
-  max-width:480px;margin-left:auto;margin-right:auto;
-}
+.cta-final{background:var(--pink);border-top:var(--stroke);padding:5rem 0;text-align:center}
+.cta-final h2{margin-bottom:.8rem}
+.cta-final p{font-size:1.05rem;max-width:480px;margin:0 auto 2rem}
 .cta-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
 
 /* ── FOOTER ── */
-footer{
-  background:var(--dark);
-  padding:3rem 5vw 2rem;
-  display:flex;align-items:center;
-  justify-content:space-between;flex-wrap:wrap;gap:1.5rem;
-}
-.footer-logo{
-  font-family:'Caveat',cursive;
-  font-size:2rem;font-weight:700;color:var(--pink);
-}
-.footer-mid p{
-  color:rgba(255,255,255,0.35);
-  font-size:0.85rem;text-align:center;
-}
-.footer-links{display:flex;gap:1.5rem}
-.footer-links a{
-  color:var(--pink);font-size:0.9rem;font-weight:600;
-  text-decoration:none;transition:opacity 0.2s;
-}
-.footer-links a:hover{opacity:0.65}
+footer{background:var(--ink);color:var(--bone);padding:3rem 0 2rem}
+.foot-in{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1.5rem}
+.foot-logo{display:inline-flex;align-items:center;min-height:44px}
+.foot-logo img{height:38px;width:auto}
+.foot-mid{font-size:.9rem;opacity:.72;text-align:center;line-height:1.7}
+.foot-links{display:flex;gap:1.5rem}
+.foot-links a{color:var(--pink);font-weight:700;font-size:.95rem;text-decoration:none;
+  display:inline-flex;align-items:center;min-height:44px}
+.foot-links a:hover{text-decoration:underline}
+.foot-links a:focus-visible{outline-color:var(--pink)}
 
-/* ── LIGHTBOX ── */
-.lightbox{
-  display:none;position:fixed;inset:0;z-index:200;
-  background:rgba(29,10,18,0.9);
-  align-items:center;justify-content:center;
-  backdrop-filter:blur(6px);
-}
-.lightbox.open{display:flex}
-.lightbox img{
-  max-width:90vw;max-height:90vh;
-  border-radius:1.5rem;
-  box-shadow:0 30px 80px rgba(0,0,0,0.5);
-}
-.lightbox-close{
-  position:absolute;top:1.5rem;right:1.5rem;
-  background:var(--pink-bright);color:white;
-  border:none;border-radius:50%;
-  width:44px;height:44px;font-size:1.3rem;
-  cursor:pointer;display:flex;align-items:center;justify-content:center;
-}
+/* ── BARRA MÓVIL DE PEDIDO (reemplaza la nav que se ocultaba) ── */
+.mobile-bar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:120;
+  background:var(--bone);border-top:var(--stroke);padding:.7rem 1rem calc(.7rem + env(safe-area-inset-bottom))}
+.mobile-bar .btn{width:100%}
 
 /* ── RESPONSIVE ── */
 @media(max-width:900px){
-  .hero{grid-template-columns:1fr;text-align:center;gap:2.5rem;padding-top:7rem}
-  .hero-desc{margin-left:auto;margin-right:auto}
-  .hero-cta{justify-content:center}
-  .hero-img-wrap{order:-1}
-  #nosotras{grid-template-columns:1fr}
-  .brand-imgs{max-width:480px;margin:0 auto}
-  .gallery-grid{grid-template-columns:repeat(6,1fr);grid-auto-rows:160px}
-  .g-item:nth-child(1){grid-column:span 6;grid-row:span 2}
-  .g-item:nth-child(2){grid-column:span 3;grid-row:span 1}
-  .g-item:nth-child(3){grid-column:span 3;grid-row:span 1}
-  .g-item:nth-child(4){grid-column:span 3;grid-row:span 1}
-  .g-item:nth-child(5){grid-column:span 3;grid-row:span 1}
-  .g-item:nth-child(6){grid-column:span 6;grid-row:span 2}
-  footer{flex-direction:column;align-items:center;text-align:center}
+  .hero-in,.box-in,.about-in{grid-template-columns:1fr;gap:2.5rem}
+  .hero-art{order:-1}
+  .seal{width:96px;height:96px;font-size:.74rem}
+  .about-art{max-width:420px;margin:0 auto}
 }
-@media(max-width:600px){
-  nav{padding:0.75rem 1.25rem}
+@media(max-width:640px){
   .nav-links{display:none}
-  .hero{padding:6.5rem 1.25rem 3rem}
-  #menu,#galeria,#nosotras{padding:5rem 1.25rem}
-  .cta-final{padding:5rem 1.25rem}
-  .gallery-grid{grid-template-columns:1fr 1fr;grid-auto-rows:160px}
-  .g-item:nth-child(1){grid-column:span 2;grid-row:span 1}
-  .g-item:nth-child(2){grid-column:span 1}
-  .g-item:nth-child(3){grid-column:span 1}
-  .g-item:nth-child(4){grid-column:span 1}
-  .g-item:nth-child(5){grid-column:span 1}
-  .g-item:nth-child(6){grid-column:span 2;grid-row:span 1}
-}
-
-/* ── FLOATING COOKIES ── */
-.cookies-bg{
-  position:fixed;top:0;left:0;
-  width:100%;height:100%;
-  pointer-events:none;z-index:0;
-  overflow:hidden;
-}
-.fc{
-  position:absolute;
-  bottom:-80px;
-  opacity:0.06;
-  animation:floatUp linear infinite;
-  user-select:none;
-}
-@keyframes floatUp{
-  0%  {transform:translateY(0) rotate(0deg);opacity:0}
-  10% {opacity:0.06}
-  90% {opacity:0.06}
-  100%{transform:translateY(-110vh) rotate(360deg);opacity:0}
+  nav .btn{display:none}                      /* el CTA vive en la barra fija */
+  .nav-in{justify-content:center}
+  .mobile-bar{display:block}
+  footer{padding-bottom:calc(2rem + 76px)}
+  .hero{padding:3rem 0 2.5rem}
+  #menu,#galeria,#nosotras,#box,.cta-final{padding:3.5rem 0}
+  .foot-in{flex-direction:column;text-align:center}
 }
 </style>
 </head>
 <body>
 
-<!-- Floating background cookies -->
-<div class="cookies-bg" aria-hidden="true">
-  <span class="fc" style="left:5%;animation-duration:16s;animation-delay:0s;font-size:2rem">🍪</span>
-  <span class="fc" style="left:15%;animation-duration:22s;animation-delay:-6s;font-size:1.4rem">🍪</span>
-  <span class="fc" style="left:28%;animation-duration:14s;animation-delay:-11s;font-size:2.5rem">🍪</span>
-  <span class="fc" style="left:42%;animation-duration:19s;animation-delay:-3s;font-size:1.6rem">🍪</span>
-  <span class="fc" style="left:58%;animation-duration:25s;animation-delay:-8s;font-size:2rem">🍪</span>
-  <span class="fc" style="left:70%;animation-duration:17s;animation-delay:-14s;font-size:1.3rem">🍪</span>
-  <span class="fc" style="left:82%;animation-duration:21s;animation-delay:-2s;font-size:2.2rem">🍪</span>
-  <span class="fc" style="left:93%;animation-duration:13s;animation-delay:-9s;font-size:1.5rem">🍪</span>
-</div>
+<a class="skip" href="#menu">Ir al menú</a>
 
-<!-- NAV -->
 <nav>
-  <div class="nav-logo">flecookies</div>
-  <ul class="nav-links">
-    <li><a href="#menu">Menú</a></li>
-    <li><a href="#galeria">Galería</a></li>
-    <li><a href="#nosotras">Nosotras</a></li>
-  </ul>
-  <a href="https://wa.me/541139330618?text=Hola!%20Quiero%20hacer%20un%20pedido%20%F0%9F%8D%AA" class="btn btn-wa" target="_blank" rel="noopener">
-    Pedir ahora 🍪
-  </a>
+  <div class="wrap nav-in">
+    <a class="nav-logo" href="#top" aria-label="Flecookies — inicio"><img src="assets/brand/wordmark.png" alt="Flecookies"></a>
+    <ul class="nav-links">
+      <li><a href="#menu">Menú</a></li>
+      <li><a href="#box">Fleco Box</a></li>
+      <li><a href="#galeria">Galería</a></li>
+      <li><a href="#nosotras">Nosotras</a></li>
+    </ul>
+    <a href="https://wa.me/541139330618?text=%C2%A1Hola%20Fle!%20Quiero%20hacer%20un%20pedido%20%F0%9F%8D%AA" class="btn btn-wa btn-sm" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+  </div>
 </nav>
 
-<!-- HERO -->
-<section class="hero">
-  <div class="hero-text">
-    <div class="hero-eyebrow">🍪 Berazategui, Buenos Aires</div>
-    <h1>flecook<span class="highlight">ies</span></h1>
-    <p class="hero-tagline">Cute. <span class="crunchy">Crunchy.</span> Casera.</p>
-    <p class="hero-desc">
-      Cookies artesanales hechas con amor, con ingredientes de calidad y ese toque único que te hace pedir siempre una más.
-    </p>
-    <div class="hero-cta">
-      <a href="https://wa.me/541139330618?text=Hola!%20Quiero%20hacer%20un%20pedido%20%F0%9F%8D%AA" class="btn btn-wa" target="_blank" rel="noopener">
-        📱 Pedir por WhatsApp
-      </a>
-      <a href="#menu" class="btn btn-outline">Ver menú</a>
+<header class="hero" id="top">
+  <div class="wrap hero-in">
+    <div>
+      <span class="eyebrow">Berazategui, Buenos Aires</span>
+      <h1 class="display">Cute.<br><span class="pk">Crunchy.</span><br>Casera.</h1>
+      <p class="hero-tag">Cookies artesanales, hechas en casa.</p>
+      <p class="hero-desc">Con ingredientes de calidad y ese toque único que te hace pedir siempre una más. Crocantes por fuera, suaves por dentro.</p>
+      <div class="hero-cta">
+        <a href="https://wa.me/541139330618?text=%C2%A1Hola%20Fle!%20Quiero%20hacer%20un%20pedido%20%F0%9F%8D%AA" class="btn btn-wa" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+        <a href="#menu" class="btn btn-outline">Ver el menú</a>
+      </div>
+    </div>
+    <div class="hero-art">
+      <div class="disc"><img src="assets/brand/cookie-flecochips.png" alt="Cookie artesanal de Flecookies" width="420" height="420"></div>
+      <span class="seal" aria-hidden="true">Cute.<br>Crunchy.<br>Casera.</span>
     </div>
   </div>
-  <div class="hero-img-wrap">
-    <img src="assets/brand/flayer-01.png" alt="Flecookies – disfruta tus cookies" />
-  </div>
-</section>
+</header>
 
-<!-- MARQUEE -->
-<div class="marquee-strip" aria-hidden="true">
+<div class="marquee" aria-hidden="true">
   <div class="marquee-track">
-    <span>Flecochips</span><span class="dot">✦</span>
-    <span>ChocoFleco</span><span class="dot">✦</span>
-    <span>Red Velvet</span><span class="dot">✦</span>
-    <span>Confetti Cookie</span><span class="dot">✦</span>
-    <span>Oreo Cake Cookie</span><span class="dot">✦</span>
-    <span>Pink & Cream</span><span class="dot">✦</span>
-    <span>Flecochips</span><span class="dot">✦</span>
-    <span>ChocoFleco</span><span class="dot">✦</span>
-    <span>Red Velvet</span><span class="dot">✦</span>
-    <span>Confetti Cookie</span><span class="dot">✦</span>
-    <span>Oreo Cake Cookie</span><span class="dot">✦</span>
-    <span>Pink & Cream</span><span class="dot">✦</span>
+    <span>Flecochips ✦</span><span>ChocoFleco ✦</span><span>Red Velvet ✦</span><span>Confetti Cookie ✦</span><span>Oreo Cake ✦</span><span>Pink &amp; Cream ✦</span>
+    <span>Flecochips ✦</span><span>ChocoFleco ✦</span><span>Red Velvet ✦</span><span>Confetti Cookie ✦</span><span>Oreo Cake ✦</span><span>Pink &amp; Cream ✦</span>
   </div>
 </div>
 
-<!-- MENU -->
+<main>
 <section id="menu">
-  <div class="menu-header">
-    <div class="sec-label">🍪 Nuestro menú</div>
-    <h2 class="sec-title">Las cookies que amás</h2>
-    <p class="sec-sub">Hechas con masa artesanal, crema y toppings únicos en cada una.</p>
-  </div>
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-label">Nuestro menú</span>
+      <h2 class="sec-title">Las cookies que amás</h2>
+      <p class="sec-sub">Masa artesanal, crema y toppings únicos en cada una. Horneadas el mismo día.</p>
+    </div>
 
-  <!-- Clásicas -->
-  <div class="cat-row">
-    <div class="cat-pill clasica">🍪 Flecookies Clásicas</div>
-    <div class="cat-line"></div>
-  </div>
-  <div class="menu-grid">
-    <div class="cookie-card clasica">
-      <span class="cookie-icon">🍪</span>
-      <div class="cookie-name">Flecochips</div>
-      <div class="cookie-desc">La clásica de siempre. Chips de chocolate en masa artesanal, perfecta para cualquier momento.</div>
-      <div class="cookie-price">$2800</div>
+    <div class="cat-row"><span class="cat-pill clasica">Flecookies Clásicas</span><span class="cat-line"></span></div>
+    <div class="menu-grid">
+      <article class="cookie-card">
+        <div class="cookie-thumb"><img src="assets/brand/cookie-flecochips.png" alt=""></div>
+        <h3 class="cookie-name">Flecochips</h3>
+        <p class="cookie-desc">La clásica de siempre. Chips de chocolate en masa artesanal.</p>
+        <div class="cookie-foot"><span class="cookie-price">$2.800</span>
+          <a class="btn btn-pink btn-sm" target="_blank" rel="noopener" href="https://wa.me/541139330618?text=%C2%A1Hola%20Fle!%20Quiero%20pedir%20Flecochips%20%F0%9F%8D%AA">Pedir</a></div>
+      </article>
+      <article class="cookie-card">
+        <div class="cookie-thumb"><img src="assets/brand/cookie-chocofleco.png" alt=""></div>
+        <h3 class="cookie-name">ChocoFleco</h3>
+        <p class="cookie-desc">Masa oscura e intensa, crocante por fuera y suave por dentro.</p>
+        <div class="cookie-foot"><span class="cookie-price">$3.000</span>
+          <a class="btn btn-pink btn-sm" target="_blank" rel="noopener" href="https://wa.me/541139330618?text=%C2%A1Hola%20Fle!%20Quiero%20pedir%20ChocoFleco%20%F0%9F%8D%AA">Pedir</a></div>
+      </article>
+      <article class="cookie-card">
+        <div class="cookie-thumb"><img src="assets/brand/cookie-redvelvet.png" alt=""></div>
+        <h3 class="cookie-name">Red Velvet</h3>
+        <p class="cookie-desc">Suave, esponjosa y con ese rojo característico. Un clásico reinventado.</p>
+        <div class="cookie-foot"><span class="cookie-price">$3.000</span>
+          <a class="btn btn-pink btn-sm" target="_blank" rel="noopener" href="https://wa.me/541139330618?text=%C2%A1Hola%20Fle!%20Quiero%20pedir%20Red%20Velvet%20%F0%9F%8D%AA">Pedir</a></div>
+      </article>
     </div>
-    <div class="cookie-card clasica">
-      <span class="cookie-icon">🍫</span>
-      <div class="cookie-name">ChocoFleco</div>
-      <div class="cookie-desc">Para los amantes del chocolate. Masa oscura, intensa y crocante por fuera, suave por dentro.</div>
-      <div class="cookie-price">$3000</div>
-    </div>
-    <div class="cookie-card clasica">
-      <span class="cookie-icon">❤️</span>
-      <div class="cookie-name">Red Velvet</div>
-      <div class="cookie-desc">Suave, esponjosa y con ese color rojo característico. Un clásico reinventado.</div>
-      <div class="cookie-price">$3000</div>
-    </div>
-  </div>
 
-  <!-- Especiales -->
-  <div class="cat-row">
-    <div class="cat-pill especial">✨ Flecookies Especiales</div>
-    <div class="cat-line"></div>
-  </div>
-  <div class="menu-grid">
-    <div class="cookie-card especial">
-      <span class="cookie-icon">🎊</span>
-      <div class="cookie-name">Confetti Cookie</div>
-      <div class="cookie-desc">Colorida y divertida. Con sprinkles que la hacen perfecta para celebrar lo que sea.</div>
-      <div class="cookie-price">$4500</div>
+    <div class="cat-row"><span class="cat-pill especial">★ Flecookies Especiales</span><span class="cat-line"></span></div>
+    <div class="menu-grid">
+      <article class="cookie-card especial">
+        <span class="esp-tag">★ Especial</span>
+        <div class="cookie-thumb"><img src="assets/brand/cookie-confetti.png" alt=""></div>
+        <h3 class="cookie-name">Confetti Cookie</h3>
+        <p class="cookie-desc">Colorida y divertida, con sprinkles. Para celebrar lo que sea.</p>
+        <div class="cookie-foot"><span class="cookie-price">$4.500</span>
+          <a class="btn btn-pink btn-sm" target="_blank" rel="noopener" href="https://wa.me/541139330618?text=%C2%A1Hola%20Fle!%20Quiero%20pedir%20Confetti%20Cookie%20%F0%9F%8D%AA">Pedir</a></div>
+      </article>
+      <article class="cookie-card especial">
+        <span class="esp-tag">★ Especial</span>
+        <div class="cookie-thumb"><img src="assets/brand/cookie-oreocake.png" alt=""></div>
+        <h3 class="cookie-name">Oreo Cake Cookie</h3>
+        <p class="cookie-desc">Masa con trozos de Oreo, crema y más Oreo encima. Tan buena como suena.</p>
+        <div class="cookie-foot"><span class="cookie-price">$4.800</span>
+          <a class="btn btn-pink btn-sm" target="_blank" rel="noopener" href="https://wa.me/541139330618?text=%C2%A1Hola%20Fle!%20Quiero%20pedir%20Oreo%20Cake%20Cookie%20%F0%9F%8D%AA">Pedir</a></div>
+      </article>
+      <article class="cookie-card especial">
+        <span class="esp-tag">★ Especial</span>
+        <div class="cookie-thumb"><img src="assets/brand/cookie-pinkcream.png" alt=""></div>
+        <h3 class="cookie-name">Pink &amp; Cream</h3>
+        <p class="cookie-desc">Rosa, cremosa y con una presentación que enamora. La favorita de Instagram.</p>
+        <div class="cookie-foot"><span class="cookie-price">$5.200</span>
+          <a class="btn btn-pink btn-sm" target="_blank" rel="noopener" href="https://wa.me/541139330618?text=%C2%A1Hola%20Fle!%20Quiero%20pedir%20Pink%20%26%20Cream%20%F0%9F%8D%AA">Pedir</a></div>
+      </article>
     </div>
-    <div class="cookie-card especial">
-      <span class="cookie-icon">🖤</span>
-      <div class="cookie-name">Oreo Cake Cookie</div>
-      <div class="cookie-desc">Masa con trozos de Oreo, crema y más Oreo encima. Sí, es tan buena como suena.</div>
-      <div class="cookie-price">$4800</div>
-    </div>
-    <div class="cookie-card especial">
-      <span class="cookie-icon">🩷</span>
-      <div class="cookie-name">Pink & Cream Cookie</div>
-      <div class="cookie-desc">Rosa, cremosa y con una presentación que enamora. La favorita de Instagram.</div>
-      <div class="cookie-price">$5200</div>
-    </div>
-  </div>
-
-  <div class="menu-cta">
-    <a href="https://wa.me/541139330618?text=Hola!%20Quiero%20hacer%20un%20pedido%20%F0%9F%8D%AA" class="btn btn-pink" target="_blank" rel="noopener" style="font-size:1.05rem;padding:1rem 2.2rem">
-      📱 Hacer mi pedido
-    </a>
   </div>
 </section>
 
-<!-- GALLERY -->
+<section id="box">
+  <div class="wrap box-in">
+    <div>
+      <h2 class="sec-title">Armá tu Fleco Box</h2>
+      <p>Para compartir… o no. Elegí los sabores que quieras y llevate la caja con descuento.</p>
+      <div class="box-opts">
+        <div class="box-opt"><span class="off">−10%</span><div class="q">Box x6</div><div class="v">desde $15.100</div></div>
+        <div class="box-opt"><span class="off">−15%</span><div class="q">Box x12</div><div class="v">desde $28.600</div></div>
+      </div>
+      <div style="margin-top:1.6rem">
+        <a href="https://wa.me/541139330618?text=%C2%A1Hola%20Fle!%20Quiero%20armar%20una%20Fleco%20Box%20%F0%9F%8D%AA" class="btn btn-wa" target="_blank" rel="noopener">Armar mi Fleco Box</a>
+      </div>
+    </div>
+    <div class="box-art">
+      <img src="assets/brand/cookie-flecochips.png" alt="">
+      <img src="assets/brand/cookie-pinkcream.png" alt="">
+      <img src="assets/brand/cookie-chocofleco.png" alt="">
+    </div>
+  </div>
+</section>
+
 <section id="galeria">
-  <div class="gallery-inner">
-    <div class="gallery-header">
+  <div class="wrap">
+    <div class="gal-head">
       <div>
-        <div class="sec-label">📸 Galería</div>
-        <h2 class="sec-title">Demasiado ricas para no fotografiar</h2>
+        <span class="sec-label">Galería</span>
+        <h2 class="sec-title">Demasiado ricas<br>para no fotografiar</h2>
       </div>
-      <a href="https://instagram.com/flecookies" class="btn btn-ig" target="_blank" rel="noopener">
-        Seguir @flecookies
-      </a>
+      <a href="https://instagram.com/flecookies" class="btn btn-lav" target="_blank" rel="noopener">Seguir @flecookies</a>
     </div>
-
-    <div class="gallery-grid">
-      <!-- Slot 1 – grande vertical -->
-      <div class="g-item" onclick="openLb(this)">
-        <img src="assets/brand/flayer-02.png" alt="Flecookies Cute Crunchy Casera" loading="lazy">
-        <div class="g-overlay"><span class="g-label">Cute. Crunchy. Casera.</span></div>
-      </div>
-      <!-- Slot 2 -->
-      <div class="g-item" onclick="openLb(this)">
-        <img src="assets/brand/sticker-01.png" alt="Sticker Flecookies 1" loading="lazy">
-        <div class="g-overlay"><span class="g-label">Nuestra mascota 🍪</span></div>
-      </div>
-      <!-- Slot 3 -->
-      <div class="g-item" onclick="openLb(this)">
-        <img src="assets/brand/sticker-02.png" alt="Sticker Flecookies 2" loading="lazy">
-        <div class="g-overlay"><span class="g-label">Con todo el amor 💕</span></div>
-      </div>
-      <!-- Slot 4 -->
-      <div class="g-item" onclick="openLb(this)">
-        <img src="assets/brand/sticker-03.png" alt="Sticker Flecookies 3" loading="lazy">
-        <div class="g-overlay"><span class="g-label">Artesanales ✨</span></div>
-      </div>
-      <!-- Slot 5 -->
-      <div class="g-item" onclick="openLb(this)">
-        <img src="assets/brand/sticker-04.png" alt="Sticker Flecookies 4" loading="lazy">
-        <div class="g-overlay"><span class="g-label">Siempre crocante 🍪</span></div>
-      </div>
-      <!-- Slot 6 – grande horizontal -->
-      <div class="g-item" onclick="openLb(this)">
-        <img src="assets/brand/flayer-03.png" alt="Flecookies flyer 3" loading="lazy">
-        <div class="g-overlay"><span class="g-label">Estamos horneando algo... 🔥</span></div>
-      </div>
-    </div>
-
-    <div class="gallery-ig-cta">
-      <p>¿Querés ver más? Seguinos en Instagram para los últimos sabores y novedades 💕</p>
-      <a href="https://instagram.com/flecookies" class="btn btn-ig" target="_blank" rel="noopener">
-        📸 @flecookies en Instagram
-      </a>
+    <div class="gal-grid">
+      <div class="g-item"><img src="assets/brand/flayer-01.png" alt="Flyer de Flecookies" loading="lazy"></div>
+      <div class="g-item"><img src="assets/brand/flayer-02.png" alt="Cute. Crunchy. Casera." loading="lazy"></div>
+      <div class="g-item"><img src="assets/brand/sticker-01.png" alt="Sticker de Flecookies" loading="lazy"></div>
+      <div class="g-item"><img src="assets/brand/sticker-03.png" alt="Sticker de Flecookies" loading="lazy"></div>
     </div>
   </div>
 </section>
 
-<!-- ABOUT -->
 <section id="nosotras">
-  <div class="brand-imgs">
-    <img src="assets/brand/flayer-01.png" alt="Flecookies flyer" loading="lazy">
-    <img src="assets/brand/flayer-02.png" alt="Cute Crunchy Casera" loading="lazy">
-  </div>
-  <div class="brand-text">
-    <div class="sec-label" style="background:var(--purple-light);color:var(--purple-deep)">🍪 Quiénes somos</div>
-    <h2 class="sec-title">Hola, soy Fleco 👋</h2>
-    <p>Hago cookies artesanales desde casa, con mucho amor y los mejores ingredientes. Cada cookie es crujiente por fuera, suave por dentro y pensada para hacerte sonreír.</p>
-    <p>Estamos en Berazategui, Buenos Aires. Seguinos en Instagram para ver todas las novedades, sabores nuevos y lo que siempre estamos horneando...</p>
-    <div class="brand-tags">
-      <span class="tag">🏠 Casera</span>
-      <span class="tag">✨ Artesanal</span>
-      <span class="tag">🍪 Crocante</span>
-      <span class="tag">📍 Berazategui</span>
-      <span class="tag">💕 Con amor</span>
+  <div class="wrap about-in">
+    <div class="about-art"><img src="assets/brand/mascota.png" alt="Fleco, con una cookie recién horneada"></div>
+    <div class="about">
+      <span class="sec-label">Quiénes somos</span>
+      <h2 class="sec-title">Hola, soy Fleco</h2>
+      <p>Hago cookies artesanales desde casa, con mucho amor y los mejores ingredientes. Cada cookie es crujiente por fuera, suave por dentro y pensada para hacerte sonreír.</p>
+      <p>Estamos en Berazategui, Buenos Aires. Seguinos en Instagram para ver los sabores nuevos y lo que siempre estamos horneando.</p>
+      <div class="tags">
+        <span class="tag">Casera</span><span class="tag">Artesanal</span><span class="tag">Crocante</span>
+        <span class="tag">Berazategui</span><span class="tag">Con amor</span>
+      </div>
     </div>
   </div>
 </section>
+</main>
 
-<!-- CTA FINAL -->
 <section class="cta-final">
-  <div class="cta-inner">
-    <h2>¿Lista para pedir? 🍪</h2>
-    <p>Escribinos por WhatsApp o seguinos en Instagram para ver todas las novedades y nuevos sabores.</p>
+  <div class="wrap">
+    <h2 class="sec-title">¿Lista para pedir?</h2>
+    <p>Escribinos por WhatsApp y te armamos el pedido. También podés seguirnos para ver las novedades.</p>
     <div class="cta-btns">
-      <a href="https://wa.me/541139330618?text=Hola!%20Quiero%20hacer%20un%20pedido%20%F0%9F%8D%AA" class="btn btn-wa" target="_blank" rel="noopener" style="font-size:1.05rem;padding:1rem 2rem">
-        📱 WhatsApp
-      </a>
-      <a href="https://instagram.com/flecookies" class="btn btn-ig" target="_blank" rel="noopener" style="font-size:1.05rem;padding:1rem 2rem">
-        📸 @flecookies
-      </a>
+      <a href="https://wa.me/541139330618?text=%C2%A1Hola%20Fle!%20Quiero%20hacer%20un%20pedido%20%F0%9F%8D%AA" class="btn btn-wa" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+      <a href="https://instagram.com/flecookies" class="btn btn-outline" target="_blank" rel="noopener">@flecookies</a>
     </div>
   </div>
 </section>
 
-<!-- FOOTER -->
 <footer>
-  <div class="footer-logo">flecookies</div>
-  <div class="footer-mid">
-    <p>Cute. Crunchy. Casera.</p>
-    <p style="margin-top:0.25rem">Berazategui, Buenos Aires · @flecookies</p>
-  </div>
-  <div class="footer-links">
-    <a href="https://wa.me/541139330618" target="_blank" rel="noopener">WhatsApp</a>
-    <a href="https://instagram.com/flecookies" target="_blank" rel="noopener">Instagram</a>
+  <div class="wrap foot-in">
+    <div class="foot-logo"><img src="assets/brand/wordmark-light.png" alt="Flecookies"></div>
+    <div class="foot-mid">
+      <div>Cute. Crunchy. Casera.</div>
+      <div>Berazategui, Buenos Aires · @flecookies</div>
+    </div>
+    <div class="foot-links">
+      <a href="https://wa.me/541139330618" target="_blank" rel="noopener">WhatsApp</a>
+      <a href="https://instagram.com/flecookies" target="_blank" rel="noopener">Instagram</a>
+    </div>
   </div>
 </footer>
 
-<!-- LIGHTBOX -->
-<div class="lightbox" id="lb" onclick="closeLb()">
-  <button class="lightbox-close" onclick="closeLb()" aria-label="Cerrar">✕</button>
-  <img id="lb-img" src="" alt="Flecookies foto">
+<div class="mobile-bar">
+  <a href="https://wa.me/541139330618?text=%C2%A1Hola%20Fle!%20Quiero%20hacer%20un%20pedido%20%F0%9F%8D%AA" class="btn btn-wa" target="_blank" rel="noopener">Pedir por WhatsApp</a>
 </div>
-
-<script>
-function openLb(item){
-  const src=item.querySelector('img').src;
-  const big=src; // local files - no size param needed
-  document.getElementById('lb-img').src=big;
-  document.getElementById('lb').classList.add('open');
-  document.body.style.overflow='hidden';
-}
-function closeLb(){
-  document.getElementById('lb').classList.remove('open');
-  document.body.style.overflow='';
-}
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLb()});
-</script>
 
 </body>
 </html>
